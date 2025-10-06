@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create with Ali</title>
+
+  <!-- Tailwind CSS for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Body styling with smooth gradient and subtle background animation */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #0f172a, #1e293b, #0f172a);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Floating animation for logo */
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Text glowing animation */
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 10px #60a5fa, 0 0 20px #7c3aed; }
+      50% { text-shadow: 0 0 20px #3b82f6, 0 0 40px #a855f7; }
+    }
+
+    /* Shine animation for subtitle */
+    @keyframes shine {
+      from { background-position: -200px; }
+      to { background-position: 200px; }
+    }
+
+    .shine-text {
+      background: linear-gradient(90deg, #fff, #a78bfa, #fff);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3s linear infinite;
+    }
+
+    /* Animated background gradient movement */
+    @keyframes moveBg {
+      0% { background-position: 0 0; }
+      100% { background-position: 400% 0; }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(59,130,246,0.1), rgba(124,58,237,0.1), rgba(59,130,246,0.1));
+      background-size: 400% 400%;
+      animation: moveBg 15s ease infinite;
+      z-index: -1;
+    }
+
+    /* Card floating animation */
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Hover effect on Cards */
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Modal Styles */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 10px;
+      width: 60%;
+      max-width: 500px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    .modal-close {
+      background: red;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .modal-close:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body class="text-center py-16">
+
+  <!-- ================= HEADER SECTION ================= -->
+  <header class="mb-12">
+    <!-- LOGO SECTION (Modern text style) -->
+    <div class="mx-auto mb-6" style="animation: float 3s ease-in-out infinite;">
+      <h1 class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500" style="animation: glow 4s infinite alternate;">
+        Create<span class="text-white">WithAli</span>
+      </h1>
+    </div>
+
+    <!-- SUBTITLE SECTION -->
+    <h2 class="text-2xl shine-text font-semibold mb-4">Creative Content • Stunning Visuals • Powerful Impact ✨</h2>
+
+    <!-- Call to Action Button -->
+    <a href="#features" class="mt-4 inline-block px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-lg font-semibold rounded-lg shadow-lg hover:scale-105 transform transition-all duration-300">
+      Explore Our Services
+    </a>
+  </header>
+
+  <!-- ================= FEATURE SECTION ================= -->
+  <section id="features" class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 px-6">
+
+    <!-- Feature 1 -->
+    <div class="bg-gradient-to-b from-blue-600/30 to-purple-700/20 rounded-2xl p-6 shadow-lg card" onclick="openModal()">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Quality Content" class="mx-auto mb-4 w-16">
+      <h3 class="text-xl font-semibold mb-2 text-indigo-300">High Quality Videos</h3>
+      <p class="text-gray-300">We create crisp, high-resolution content designed to inspire and connect emotionally.</p>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="bg-gradient-to-b from-purple-600/30 to-blue-700/20 rounded-2xl p-6 shadow-lg card hover:delay-150">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Creative Design" class="mx-auto mb-4 w-16">
+      <h3 class="text-xl font-semibold mb-2 text-purple-300">Creative Storytelling</h3>
+      <p class="text-gray-300">Engaging stories and smooth transitions to make your content stand out.</p>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="bg-gradient-to-b from-indigo-600/30 to-purple-700/20 rounded-2xl p-6 shadow-lg card hover:delay-300">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077035.png" alt="Audience Love" class="mx-auto mb-4 w-16">
+      <h3 class="text-xl font-semibold mb-2 text-blue-300">Loved by Audience</h3>
+      <p class="text-gray-300">Attract more viewers with impactful visuals and emotional connection.</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT SECTION ================= -->
+  <section class="max-w-3xl mx-auto mb-16">
+    <p class="text-lg leading-relaxed text-gray-300">
+      Welcome to <span class="text-indigo-400 font-semibold">Create with Ali</span> — where creativity meets excellence.
+      We combine visuals, music, and storytelling to make your message unforgettable.
+    </p>
+  </section>
+
+  <!-- ================= CALL TO ACTION SECTION ================= -->
+  <section class="py-10 bg-gradient-to-r from-blue-600/20 to-purple-700/20 rounded-3xl mx-6 md:mx-20 shadow-lg hover:scale-105 transition-all duration-500">
+    <h3 class="text-3xl font-semibold mb-6">Let’s Create Something Amazing Together 🚀</h3>
+    <!-- WhatsApp Link -->
+    <a href="https://wa.me/9191800163" class="bg-green-500 hover:bg-green-600 px-8 py-4 rounded-full shadow-lg transition transform hover:scale-110 font-semibold mr-4">Chat with Us on WhatsApp</a>
+    <!-- Email Link -->
+    <a href="mailto:iamalimaxx@gmail.com" class="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-full shadow-lg transition transform hover:scale-110 font-semibold">Email Us</a>
+  </section>
+
+  <!-- ================= FOOTER SECTION ================= -->
+  <footer class="mt-16 text-gray-400 text-sm">
+    <p>© 2025 Create with Ali. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
